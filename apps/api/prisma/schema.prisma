@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Entity {
+  id        String   @id @default(cuid())
+  name      String
+  state     String
+  createdAt DateTime @default(now())
+}
