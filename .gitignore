@@ -25,3 +25,5 @@ Thumbs.db
 
 # Prisma generated client
 apps/api/src/generated/
+
+learning_ts

@@ -4,7 +4,12 @@ import { User } from "../generated/prisma/client";
 
 @Injectable()
 export class UsersService {
-    constructor(private readonly prisma: PrismaService) { }
+    // constructor(private readonly prisma: PrismaService) { }
+
+    private readonly prisma: PrismaService;
+    constructor(prisma: PrismaService) {
+        this.prisma = prisma;
+    }
 
     findByEmail(email: string): Promise<User | null> {
         return this.prisma.user.findUnique({ where: { email } });

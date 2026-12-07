@@ -23,3 +23,22 @@ Content-Type: application/json
 ### Get current user (run Login first)
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{login.response.body.accessToken}}
+
+
+### Refresh access token (run Login first — the refreshToken cookie is sent automatically)
+# @name refresh
+POST {{baseUrl}}/auth/refresh
+
+### Get current user with the refreshed access token
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{refresh.response.body.accessToken}}
+
+### Refresh with no or invalid cookie — expect 401
+POST {{baseUrl}}/auth/refresh
+Cookie: refreshToken=invalid
+
+### Logout (revokes the refresh token and clears the cookie) — expect 200
+POST {{baseUrl}}/auth/logout
+
+### Refresh after logout — expect 401
+POST {{baseUrl}}/auth/refresh
